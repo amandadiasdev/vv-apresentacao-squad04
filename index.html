@@ -290,6 +290,10 @@ body.parado #s1 *{animation-play-state:paused!important}
 #notes{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:min(900px,calc(100% - 32px));max-height:40vh;overflow:auto;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--sun);padding:16px 22px;font-size:17px;line-height:1.55;z-index:5}
 #notes[hidden]{display:none}
 #notes b{display:block;margin-bottom:6px}
+#notes p{margin:0}
+#notes h3{font-size:17px;margin:14px 0 4px}
+#notes ul{margin:0;padding-left:22px}
+#notes li{margin:4px 0}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
@@ -300,7 +304,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 <div id="stage" aria-live="polite">
 
 <!-- 1 capa -->
-<section class="slide" id="s1" data-note="Tauani, 0:24|Boa tarde. Somos a squad 04 e vamos apresentar o artigo &quot;O que um agente de codificação aprende com o repositório?&quot;. Agente de codificação é uma inteligência artificial que lê e edita o código de um projeto sozinha. Testamos o mesmo agente, o Claude Code, em três condições, uma cor para cada.">
+<section class="slide" id="s1" data-note="Tauani, 0:24|Boa tarde. Somos a squad 04 e vamos apresentar o artigo &quot;O que um agente de codificação aprende com o repositório?&quot;. Agente de codificação é uma inteligência artificial que lê e edita o código de um projeto sozinha. Testamos o mesmo agente, o Claude Code, em três condições, uma cor para cada.|Repositório é a pasta do projeto com todo o código e o histórico de mudanças, guardada no GitHub.|As cores valem para todos os slides. Roxo é a C1 (sem contexto), azul é a C2 (com repositório) e verde é a C3 (repositório mais AGENTS.md).|AL0342 é o código da disciplina de Verificação e Validação.">
   <p class="kick">Verificação e Validação (AL0342), squad 04</p>
   <div class="wrap">
     <div>
@@ -349,7 +353,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 2 problema -->
-<section class="slide" id="s2" data-note="Tauani, 0:30|O código gerado pode passar nos testes e ainda destoar do projeto, com outro estilo de nome ou sem os testes de costume. Chamamos esse jeito próprio de cada projeto de convenção local. Parte dela fica escrita no AGENTS.md, um arquivo de instruções para agentes, e eles costumam seguir. A outra parte só aparece no código. Queremos saber se o agente percebe essa parte sozinho.">
+<section class="slide" id="s2" data-note="Tauani, 0:30|O código gerado pode passar nos testes e ainda destoar do projeto, com outro estilo de nome ou sem os testes de costume. Chamamos esse jeito próprio de cada projeto de convenção local. Parte dela fica escrita no AGENTS.md, um arquivo de instruções para agentes, e eles costumam seguir. A outra parte só aparece no código. Queremos saber se o agente percebe essa parte sozinho.|Convenção local é o que um projeto repete de forma consistente, mesmo sem estar escrito. Exemplo do nosso estudo: o novelWriter exige anotação de tipo e docstring (o comentário que explica a função) em cada função, e o fsspec não exige. Um código pode estar certo para um e errado para o outro.|O AGENTS.md funciona como um README (o arquivo de apresentação de um projeto) escrito para a IA, com regras como &quot;rode o Ruff antes de terminar&quot;.|Allamanis et al. (2014) mostraram que convenções de código podem ser aprendidas a partir do próprio projeto. Gloaguen et al. (2026) estudaram agentes com arquivos de contexto como o AGENTS.md. As duas citações aparecem no slide.|O título liga o tema a Verificação e Validação. Passar nos testes verifica se o código funciona. Seguir o projeto é outra verificação, que hoje cai na revisão humana.">
   <p class="kick"><b>02</b>O problema</p>
   <h2>O código do agente passa nos testes e ainda destoa do projeto</h2>
   <div class="wrap">
@@ -385,7 +389,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 3 pergunta -->
-<section class="slide" id="s3" data-note="Rafaela, 0:30|Na condição 1, ou C1, o agente recebe só o enunciado da tarefa. Na C2, recebe também o projeto, sem regras escritas. Na C3, recebe o projeto e o AGENTS.md. A pergunta 1 compara C1 com C2, para saber se ver o projeto basta. A pergunta 2 compara C2 com C3, para saber se escrever as regras ajuda. Adiantando, as duas respostas foram sim.">
+<section class="slide" id="s3" data-note="Rafaela, 0:30|Na condição 1, ou C1, o agente recebe só o enunciado da tarefa. Na C2, recebe também o projeto, sem regras escritas. Na C3, recebe o projeto e o AGENTS.md. A pergunta 1 compara C1 com C2, para saber se ver o projeto basta. A pergunta 2 compara C2 com C3, para saber se escrever as regras ajuda. Adiantando, as duas respostas foram sim.|No artigo, as perguntas se chamam QP1 e QP2, de questão de pesquisa. Nos slides usamos &quot;Pergunta 1&quot; e &quot;Pergunta 2&quot; para ninguém precisar decorar a sigla.|Cada pergunta compara só condições vizinhas para mudar uma coisa por vez. Se a gente comparasse C1 direto com C3, não saberia se a melhora veio de ver o projeto ou de ler o AGENTS.md. É a mesma ideia de um experimento controlado, em que só a variável estudada muda.|Lint é a checagem automática de regras de estilo e de erros comuns, como import fora de ordem ou variável sem uso. Formatação é a aparência do código, como espaços, quebras de linha e aspas.|O slide já mostra as respostas porque a professora pediu o resultado cedo. Os slides 5 e 6 trazem os números.">
   <p class="kick"><b>03</b>A pergunta</p>
   <h2>Três condições, duas perguntas</h2>
   <div class="board">
@@ -421,7 +425,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 4 como medimos -->
-<section class="slide" id="s4" data-note="Izabel, 0:40|Usamos dois projetos Python reais, o fsspec e o novelWriter, com quatro tarefas em cada um. Cada tarefa rodou cinco vezes em cada condição, o que dá 120 códigos. Medimos de duas formas. O Ruff, um programa que confere estilo e erros comuns, avaliou os 120 com a configuração do próprio projeto. E dois avaliadores deram notas a 48 códigos sem saber a condição. Para comparar, o teste de Wilcoxon diz se a diferença pode ser acaso, e o delta de Cliff mede o tamanho dela.">
+<section class="slide" id="s4" data-note="Izabel, 0:40|Usamos dois projetos Python reais, o fsspec e o novelWriter, com quatro tarefas em cada um. Cada tarefa rodou cinco vezes em cada condição, o que dá 120 códigos. Medimos de duas formas. O Ruff, um programa que confere estilo e erros comuns, avaliou os 120 com a configuração do próprio projeto. E dois avaliadores deram notas a 48 códigos sem saber a condição. Para comparar, o teste de Wilcoxon diz se a diferença pode ser acaso, e o delta de Cliff mede o tamanho dela.|O fsspec é uma biblioteca que dá acesso a arquivos locais e na nuvem. O novelWriter é um aplicativo para escrever romances. Os dois são de código aberto.|A conta do slide é 2 repositórios × 4 tarefas × 3 condições × 5 execuções = 120. A IA dá respostas diferentes a cada vez, por isso cada combinação rodou cinco vezes.|O Ruff usou a configuração que cada projeto já tinha, então a régua é a do próprio projeto. Contamos só as linhas novas para o código antigo do projeto não entrar na conta.|Avaliação cega quer dizer que os avaliadores (P1 e P2) receberam cada código sem a condição de origem. Assim a expectativa de que a C3 seria melhor fica fora da nota.|Os 48 vêm de 2 das 5 execuções de cada combinação (2 × 4 × 3 × 2). As notas iam de 0 a 2 por critério.|O teste de Wilcoxon pareado compara os mesmos itens em duas situações, aqui a mesma tarefa em duas condições. Ele olha se as diferenças vão quase todas para o mesmo lado e não exige que os dados sigam a curva normal, o que serve para amostras pequenas.|Holm é uma correção para quem faz mais de um teste. Com dois testes, a chance de um falso positivo aumenta, então o menor p é comparado com 0,05 dividido por 2, que dá 0,025.|O delta de Cliff vai de −1 a 1. Delta 1,00 quer dizer que todo valor de uma condição ficou acima de todo valor da outra. Acima de 0,474 o efeito é considerado grande.">
   <p class="kick"><b>04</b>Como medimos</p>
   <h2>120 códigos, conferidos pelo Ruff e por dois avaliadores</h2>
   <div class="eq">
@@ -451,7 +455,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 5 resultado da pergunta 1 -->
-<section class="slide" id="s5" data-note="Amanda, 0:25|Cada linha do gráfico é uma tarefa, e cada bolinha é uma condição. Aqui está a nota de formatação e lint, de 0 a 1. Sem contexto, em roxo, a mediana, que é o valor do meio, foi 0,48. Com o repositório, em azul, foi 1,00 nas oito tarefas, sem nenhum aviso do Ruff.">
+<section class="slide" id="s5" data-note="Amanda, 0:25|Cada linha do gráfico é uma tarefa, e cada bolinha é uma condição. Aqui está a nota de formatação e lint, de 0 a 1. Sem contexto, em roxo, a mediana, que é o valor do meio, foi 0,48. Com o repositório, em azul, foi 1,00 nas oito tarefas, sem nenhum aviso do Ruff.|Mediana é usada no lugar da média porque um valor extremo não puxa o resultado.|A nota de formatação e lint é a média de duas notas de 0 a 1, uma de formatação e uma de lint. Valor 1,00 quer dizer formatação toda certa e nenhuma violação do Ruff. No artigo ela se chama pontuação de superfície.|Exemplo para mostrar no gráfico: a tarefa b-2 saiu de 0,00 na C1 para 1,00 na C2.|O valor p é a chance de ver uma diferença assim tão grande se as condições fossem iguais. 0,0156 já inclui a correção de Holm explicada no slide 4.|O delta de Cliff deu 1,00 na pergunta 1, acima de 0,474, o corte de efeito grande.|Um detalhe que chama atenção: na C2 o agente nem rodou o Ruff e mesmo assim chegou a zero violação, só lendo o código do projeto.">
   <p class="kick"><b>05</b>Resultado da pergunta 1</p>
   <h2>Vendo o repositório, o agente zerou os avisos do Ruff</h2>
   <div class="res">
@@ -473,7 +477,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 6 resultado da pergunta 2 -->
-<section class="slide" id="s6" data-note="Amanda, 0:26|Agora, a nota dos avaliadores. Com o AGENTS.md, em verde, ela subiu de 0,75 para 1,00. O ganho veio dos testes. Com o arquivo, 13 de 16 códigos trouxeram testes. Sem ele, só 1 de 16, e nenhum enunciado pedia teste. Nas duas perguntas, o valor p foi 0,0156 e o efeito foi grande.">
+<section class="slide" id="s6" data-note="Amanda, 0:26|Agora, a nota dos avaliadores. Com o AGENTS.md, em verde, ela subiu de 0,75 para 1,00. O ganho veio dos testes. Com o arquivo, 13 de 16 códigos trouxeram testes. Sem ele, só 1 de 16, e nenhum enunciado pedia teste. Nas duas perguntas, o valor p foi 0,0156 e o efeito foi grande.|A nota dos avaliadores junta os critérios dados por P1 e P2 e foi convertida para a escala de 0 a 1. Organização, padrão arquitetural e uso de abstrações já estavam no máximo na C2. Só práticas de teste mudou, de 0,125 para 1,56 na escala de 0 a 2.|A tarefa a-2 é o empate em 0,75 na pergunta 2, por isso o resultado é &quot;maior em 7 de 8 tarefas&quot;.|O valor p também foi 0,0156, já com a correção de Holm.|O delta de Cliff deu 0,92 na pergunta 2, acima de 0,474, o corte de efeito grande.">
   <p class="kick"><b>06</b>Resultado da pergunta 2</p>
   <h2>Com o <code>AGENTS.md</code>, o agente passou a escrever testes</h2>
   <div class="res">
@@ -500,7 +504,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 7 não dá para afirmar -->
-<section class="slide" id="s7" data-note="Mariana, 0:37|Agora, o que os dados não permitem dizer. Não dá para dizer que o agente aprende todas as convenções, porque os avaliadores concordaram pouco em nomes e em tratamento de erros, e esses critérios saíram da análise. Parte do ganho da C3 pode vir de três regras que também mostravam onde mexer no código. O AGENTS.md não deixou o código mais correto, e a única quebra de teste em 80 execuções aconteceu com ele. E vale só para este modelo.">
+<section class="slide" id="s7" data-note="Mariana, 0:37|Agora, o que os dados não permitem dizer. Não dá para dizer que o agente aprende todas as convenções, porque os avaliadores concordaram pouco em nomes e em tratamento de erros, e esses critérios saíram da análise. Parte do ganho da C3 pode vir de três regras que também mostravam onde mexer no código. O AGENTS.md não deixou o código mais correto, e a única quebra de teste em 80 execuções aconteceu com ele. E vale só para este modelo.|Cada cartão tem uma frase marcada com X, que é a leitura exagerada, e embaixo o dado que impede essa leitura.|A concordância entre avaliadores foi medida pelo kappa de Cohen ponderado. Ele vai até 1 e desconta o quanto os dois concordariam por sorte. &quot;Ponderado&quot; quer dizer que discordar entre 0 e 2 pesa mais que discordar entre 0 e 1. O corte combinado antes foi 0,667. Nomenclatura teve 0,625 e tratamento de erros teve 0,65, então ficaram de fora.|As três regras que davam pista do local da mudança afetavam as tarefas a-1, b-2 e b-3.|Quebra de teste, ou regressão, é quando a mudança faz falhar um teste que antes passava. Aconteceu na tarefa a-3, execução 4, na C3, com 4 testes falhando. As outras 79 execuções com o projeto em mãos terminaram sem falha nova.|O modelo foi o Claude Sonnet 5.5, dentro do Claude Code.|A professora pediu este slide para separar o que os dados mostram do que seria exagero.">
   <p class="kick"><b>07</b>O que não dá para afirmar</p>
   <h2>Quatro leituras que os dados não sustentam</h2>
   <div class="wrap"></div>
@@ -508,7 +512,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 8 ameaças -->
-<section class="slide" id="s8" data-note="Mariana, 0:34|Essas ressalvas viram ameaças à validade, nos quatro tipos de Wohlin das etiquetas. A de conclusão trata da estatística, e oito tarefas dão pouco poder ao teste, além de os avaliadores não terem treinado juntos. A interna trata da causa, e o agente sem contexto escreveu mais código. A de construto trata da medida, e o AGENTS.md também mandava rodar o Ruff. A externa trata da generalização, com um modelo e dois projetos Python.">
+<section class="slide" id="s8" data-note="Mariana, 0:34|Essas ressalvas viram ameaças à validade, nos quatro tipos de Wohlin das etiquetas. A de conclusão trata da estatística, e oito tarefas dão pouco poder ao teste, além de os avaliadores não terem treinado juntos. A interna trata da causa, e o agente sem contexto escreveu mais código. A de construto trata da medida, e o AGENTS.md também mandava rodar o Ruff. A externa trata da generalização, com um modelo e dois projetos Python.|Wohlin et al. escreveram o livro de experimentação em engenharia de software usado na disciplina. A classificação das quatro validades vem dele.|O 0,0078 vem de uma conta simples. Com 8 tarefas, cada diferença pode ir para cima ou para baixo, o que dá 2⁸ = 256 combinações. &quot;Todas para cima&quot; é 1 delas, e o teste bilateral conta também &quot;todas para baixo&quot;. Então o menor p possível é 2/256 = 0,0078. Com tão poucas tarefas, qualquer tarefa contrária já tira a significância.|Treino conjunto, ou calibração, é uma sessão em que os avaliadores dão nota juntos a alguns exemplos antes de começar, para alinhar o critério. Ela saiu para cumprir o prazo, e por isso 2 de 6 critérios foram descartados.|O volume diferente atrapalha porque a densidade de violações é contada por 100 linhas escritas. A mediana de linhas foi 119 na C1, 15 na C2 e 43,5 na C3.|Na C1 e na C2 nenhuma sessão rodou o Ruff, e na C3 ele rodou em 39 de 40. Por isso não dá para separar o efeito das convenções escritas do efeito do comando que mandava rodar o verificador.">
   <p class="kick"><b>08</b>Ameaças à validade</p>
   <h2>O efeito é grande, mas vem de 8 tarefas e 1 modelo</h2>
   <div class="card top shc" data-s="1">
@@ -535,7 +539,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 </section>
 
 <!-- 9 lições -->
-<section class="slide" id="s9" data-note="Erik, 0:44|Por fim, nossas lições da disciplina. Passar nos testes e seguir o projeto são verificações diferentes. Em 79 de 80 execuções nenhum teste antigo quebrou, e quem separou as condições foram o Ruff e os avaliadores. Avaliação humana precisa de checklist e de treino conjunto, como vimos na aula de inspeção. Regra que nenhuma ferramenta confere precisa estar escrita. E o retorno da professora a cada entrega melhorou o estudo. Como próximos passos, queremos testar outros modelos e linguagens e traduzir o artigo para o inglês. O artigo, os dados e os scripts estão no site do link. Obrigado.">
+<section class="slide" id="s9" data-note="Erik, 0:44|Por fim, nossas lições da disciplina. Passar nos testes e seguir o projeto são verificações diferentes. Em 79 de 80 execuções nenhum teste antigo quebrou, e quem separou as condições foram o Ruff e os avaliadores. Avaliação humana precisa de checklist e de treino conjunto, como vimos na aula de inspeção. Regra que nenhuma ferramenta confere precisa estar escrita. E o retorno da professora a cada entrega melhorou o estudo. Como próximos passos, queremos testar outros modelos e linguagens e traduzir o artigo para o inglês. O artigo, os dados e os scripts estão no site do link. Obrigado.|Cada lição está ligada a um tema da ementa da disciplina, mostrado no selo do cartão.|Verificação pergunta se o produto foi construído do jeito certo, conforme as regras. Correção funcional (passar nos testes) e aderência às convenções são duas verificações diferentes, e o estudo mediu as duas à parte.|Revisão é uma leitura menos formal do código. Inspeção é formal, com papéis definidos, lista de verificação (checklist) e uma técnica de leitura combinada antes. Poderia ter evitado a perda de nomenclatura e tratamento de erros.|O Ruff cobra estilo sem ajuda. Testes só apareceram quando estavam escritos no AGENTS.md, porque nenhuma ferramenta do projeto cobra teste.|Duas mudanças vieram do retorno da professora, a normalização do lint na pergunta 1 (Andamento 3) e a seção do que o resultado não permite afirmar (Andamento 4).|O link do slide seguinte é o site do artigo, https://amandadiasdev.github.io/vv-convencoes-locais-ia-publico/, que leva ao artigo, aos dados e aos scripts. O repositório público no GitHub, github.com/amandadiasdev/vv-convencoes-locais-ia-publico, guarda o código e os dados brutos.|Os quatro trabalhos futuros do slide são testar outros modelos e linguagens, medir o efeito de cada regra do AGENTS.md separadamente, fazer a avaliação humana como uma inspeção formal e traduzir o artigo para o inglês.">
   <p class="kick"><b>09</b>Lições e próximos passos</p>
   <h2>Verificar código pede ferramenta, leitura humana e regra escrita</h2>
   <div class="wrap">
@@ -667,8 +671,9 @@ function go(ni,nk,instant){
   i=ni;k=nk;
   $('#ct').textContent=`${i+1} / ${S.length}`;
   $('#bar').style.width=((i+(s.max?k/s.max:1))/S.length*100)+'%';
-  const [who,txt]=s.dataset.note.split('|');
-  $('#notes').innerHTML=`<b>Slide ${i+1}${who?', '+who:''}</b>`;$('#notes').append(txt);
+  const [who,txt,...it]=s.dataset.note.split('|'),nt=$('#notes');
+  nt.innerHTML=`<b>Slide ${i+1}${who?', '+who:''}</b><p></p>`;$('p',nt).textContent=txt;
+  if(it.length){const h=document.createElement('h3'),u=document.createElement('ul');h.textContent='Para entender';it.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});nt.append(h,u)}
   history.replaceState(null,'','#'+(i+1));
   if(typeof video=='function')video();
 }
