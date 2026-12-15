@@ -163,6 +163,11 @@ body.parado #s1 *{animation-play-state:paused!important}
 .res{display:grid;grid-template-columns:600px 1fr;gap:44px;margin-top:22px}
 #s5 .ex{font-size:25px;line-height:1.4}
 #s5 .res{align-items:start}
+.box.sm{font-size:25px;line-height:1.35}
+.howto{margin-top:18px}
+#s5 .phd,#s6 .phd{font-size:25px;line-height:1.35;color:var(--ink);margin-bottom:10px}
+#s5 .row,#s6 .row{height:40px}
+#s5 .keys,#s6 .keys{margin-bottom:14px}
 #s6 .crit{display:block;font-size:25px;line-height:1.35;margin-top:14px;padding:10px 16px;text-wrap:wrap;white-space:nowrap}
 #s6 .res{align-items:start}
 .hero .lab{font-size:30px;color:var(--mute);margin:14px 0 4px}
@@ -465,17 +470,20 @@ body.parado #s1 *{animation-play-state:paused!important}
   <div class="res">
     <div class="hero">
       <span class="tag" style="background:var(--c2p)">C1 contra C2</span>
-      <p class="lab">Formatação e lint, mediana de 0 a 1</p>
+      <p class="lab">Nota do Ruff (formatação e lint), de 0 a 1</p>
       <div class="nums"><span class="num c1">0,48</span><span class="arrow">→</span><span class="num c2" data-n data-q data-from="0.48" data-to="1" data-dec="2" data-at="1">?</span></div>
-      <div class="keys"><span class="lg"><i style="background:var(--c1)"></i>C1 sem contexto</span><span class="lg"><i style="background:var(--c2)"></i>C2 com repositório</span></div>
-      <div class="box" data-s="2">Maior nas <b>8 de 8</b> tarefas.<br>p = <b>0,0156</b>, delta de Cliff = <b>1,00</b></div>
-      <div class="box sun" data-s="3" style="margin-top:14px">Na C2 o agente nem rodou o Ruff. Só leu o projeto.</div>
-      <div class="box ex" data-s="1" style="margin-top:14px"><b>Exemplos de tarefa</b><br>a-1: criar arquivos em memória separados<br>b-1: guardar em cache a verificação ortográfica</div>
+      <div class="keys"><span class="lg"><i style="background:var(--c1)"></i>C1 recebe só o enunciado</span><span class="lg"><i style="background:var(--c2)"></i>C2 recebe o enunciado e o repositório</span></div>
+      <div class="box sm" data-s="2">A nota subiu nas <b>8 tarefas</b>. Toda nota da C2 ficou acima de toda nota da C1 (delta de Cliff = <b>1,00</b>). A diferença passou no teste estatístico (p = 0,0156).</div>
+      <div class="box sun sm" data-s="3" style="margin-top:14px">Na C2 o agente nem rodou o Ruff. Só leu o projeto.</div>
+      <div class="box ex sm" data-s="1" style="margin-top:14px"><b>Exemplos de tarefa</b><br>a-1: criar arquivos em memória separados<br>b-1: guardar em cache a verificação ortográfica</div>
     </div>
+    <div>
     <div class="card panel sh2" data-a="1">
-      <div class="phd">Cada linha é uma tarefa</div>
+      <div class="phd">Cada linha é uma tarefa. A bolinha roxa é a nota na C1, a azul é a nota na C2, e o número diz quanto a nota subiu.</div>
       <div class="chart" data-k="1"></div>
       <div class="axis"><span></span><div><span>0</span><span>0,5</span><span>1</span></div><span></span></div>
+    </div>
+    <div class="box howto sm" data-s="3">Os números grandes à esquerda são medianas. A mediana é a nota do meio quando as 8 tarefas ficam em ordem.</div>
     </div>
   </div>
   <p class="pg"></p>
@@ -488,22 +496,24 @@ body.parado #s1 *{animation-play-state:paused!important}
   <div class="res">
     <div class="hero">
       <span class="tag" style="background:var(--c3p)">C2 contra C3</span>
-      <p class="lab">Nota dos avaliadores, mediana de 0 a 1</p>
+      <p class="lab">Nota dos avaliadores, de 0 a 1</p>
       <div class="nums"><span class="num c2">0,75</span><span class="arrow">→</span><span class="num c3" data-n data-q data-from="0.75" data-to="1" data-dec="2" data-at="1">?</span></div>
-      <div class="keys"><span class="lg"><i style="background:var(--c2)"></i>C2 com repositório</span><span class="lg"><i style="background:var(--c3)"></i>C3 com <code>AGENTS.md</code></span></div>
+      <div class="keys"><span class="lg"><i style="background:var(--c2)"></i>C2 recebe o enunciado e o repositório</span><span class="lg"><i style="background:var(--c3)"></i>C3 recebe também o <code>AGENTS.md</code></span></div>
       <div class="tests" data-s="2">
-        <div class="tl">Códigos com testes</div>
+        <div class="tl">Códigos que vieram com teste</div>
         <div class="tr k2"><b class="c2">C2</b><div class="cells16" data-c="1"></div><span><b>1</b> de 16</span></div>
         <div class="tr k3"><b class="c3">C3</b><div class="cells16" data-c="13"></div><span><b>13</b> de 16</span></div>
         <div class="tc">Nenhum enunciado pedia teste.</div>
       </div>
-      <div class="box" data-s="3">Maior em <b>7 de 8</b> tarefas, 1 empate.<br>p = <b>0,0156</b>, delta de Cliff = <b>0,92</b></div>
-      <div class="box crit" data-s="3"><b>Avaliado:</b> organização, reúso, arquitetura, testes<br><b>Saíram:</b> nomenclatura, tratamento de erros</div>
+      <div class="box sm" data-s="3">A nota subiu em <b>7 das 8 tarefas</b> e empatou na a-2. Em 59 dos 64 pares a C3 teve nota maior, e nos outros 5 empatou (delta de Cliff = <b>0,92</b>). A diferença passou no teste estatístico (p = 0,0156).</div>
     </div>
+    <div>
     <div class="card panel sh3" data-a="1">
-      <div class="phd">Cada linha é uma tarefa</div>
+      <div class="phd">Cada linha é uma tarefa. A bolinha azul é a nota na C2, a verde é a nota na C3, e o número diz quanto a nota subiu.</div>
       <div class="chart" data-k="2"></div>
       <div class="axis"><span></span><div><span>0</span><span>0,5</span><span>1</span></div><span></span></div>
+    </div>
+    <div class="box howto sm" data-s="3">Os números grandes à esquerda são medianas. A mediana é a nota do meio quando as 8 tarefas ficam em ordem. Os avaliadores olharam organização, reúso, arquitetura e testes. Nomenclatura e tratamento de erros saíram porque os dois discordaram muito.</div>
     </div>
   </div>
   <p class="pg"></p>
