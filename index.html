@@ -556,6 +556,8 @@ body.parado #s1 *{animation-play-state:paused!important}
 <div id="bar"></div>
 <div id="notes" hidden></div>
 <nav id="ui" aria-label="Navegação dos slides">
+  <button id="home" aria-label="Voltar ao início">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6l-6 6 6 6"/></svg></button>
   <button id="prev" aria-label="Voltar">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
   <span class="ct" id="ct">1 / 11</span>
@@ -688,7 +690,7 @@ let x0=null,swiped=false;
 stage.addEventListener('click',e=>{if(swiped){swiped=false;return}if(e.target.closest('a'))return;e.shiftKey?prev():next()});
 stage.addEventListener('pointerdown',e=>{x0=e.clientX});
 stage.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>60){(e.clientX<x0?next:prev)();swiped=true}x0=null});
-$('#next').onclick=next;$('#prev').onclick=prev;
+$('#next').onclick=next;$('#home').onclick=()=>go(0,0,true);$('#prev').onclick=prev;
 function toggleNotes(){const nt=$('#notes');nt.hidden=!nt.hidden;$('#nb').setAttribute('aria-pressed',!nt.hidden)}
 $('#nb').onclick=toggleNotes;
 function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}
