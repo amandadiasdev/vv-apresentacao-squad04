@@ -264,6 +264,7 @@ code{font-family:var(--mono);font-size:1em}
 
 /* controles fora do palco */
 #ui{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:3px;background:var(--card);border:1px solid var(--mute);border-radius:999px;transition:opacity .2s ease;z-index:5;opacity:.85}
+:root:fullscreen #ui{display:none}
 #ui.hide{opacity:0;pointer-events:none}
 #ui button{min-width:30px;height:30px;border:0;background:transparent;border-radius:999px;cursor:pointer;font-size:13px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center}
 #ui svg{width:15px;height:15px}
