@@ -355,7 +355,7 @@ body.parado #s1 *{animation-play-state:paused!important}
 <!-- 2 problema -->
 <section class="slide" id="s2" data-note="Tauani, 0:30|O código gerado pode passar nos testes e ainda destoar do projeto, com outro estilo de nome ou sem os testes de costume. Chamamos esse jeito próprio de cada projeto de convenção local. Parte dela fica escrita no AGENTS.md, um arquivo de instruções para agentes, e eles costumam seguir. A outra parte só aparece no código. Queremos saber se o agente percebe essa parte sozinho.|Convenção local é o que um projeto repete de forma consistente, mesmo sem estar escrito. Exemplo do nosso estudo: o novelWriter exige anotação de tipo e docstring (o comentário que explica a função) em cada função, e o fsspec não exige. Um código pode estar certo para um e errado para o outro.|O AGENTS.md funciona como um README (o arquivo de apresentação de um projeto) escrito para a IA, com regras como &quot;rode o Ruff antes de terminar&quot;.|Allamanis et al. (2014) mostraram que convenções de código podem ser aprendidas a partir do próprio projeto. Gloaguen et al. (2026) estudaram agentes com arquivos de contexto como o AGENTS.md. As duas citações aparecem no slide.|O título liga o tema a Verificação e Validação. Passar nos testes verifica se o código funciona. Seguir o projeto é outra verificação, que hoje cai na revisão humana.">
   <p class="kick"><b>02</b>O problema</p>
-  <h2>O código do agente passa nos testes e ainda destoa do projeto</h2>
+  <h2>O agente pode trazer padrões genéricos, diferentes das convenções do projeto</h2>
   <div class="wrap">
     <div>
       <div class="file" data-s="0"><div class="fn">arquivo do projeto</div><pre>def contar_palavras(texto<span class="hl">: str</span>) <span class="hl">-&gt; int</span>:
