@@ -464,7 +464,7 @@ body.parado #s1 *{animation-play-state:paused!important}
     <div class="hero">
       <span class="tag" style="background:var(--c2p)">C1 contra C2</span>
       <p class="lab">Formatação e lint, mediana de 0 a 1</p>
-      <div class="nums"><span class="num c1">0,48</span><span class="arrow">→</span><span class="num c2" data-n data-from="0.48" data-to="1" data-dec="2" data-at="1">0,48</span></div>
+      <div class="nums"><span class="num c1">0,48</span><span class="arrow">→</span><span class="num c2" data-n data-q data-from="0.48" data-to="1" data-dec="2" data-at="1">?</span></div>
       <div class="keys"><span class="lg"><i style="background:var(--c1)"></i>C1 sem contexto</span><span class="lg"><i style="background:var(--c2)"></i>C2 com repositório</span></div>
       <div class="box" data-s="2">Maior nas <b>8 de 8</b> tarefas.<br>p = <b>0,0156</b>, delta de Cliff = <b>1,00</b></div>
       <div class="box sun" data-s="3" style="margin-top:14px">Na C2 o agente nem rodou o Ruff. Só leu o projeto.</div>
@@ -487,7 +487,7 @@ body.parado #s1 *{animation-play-state:paused!important}
     <div class="hero">
       <span class="tag" style="background:var(--c3p)">C2 contra C3</span>
       <p class="lab">Nota dos avaliadores, mediana de 0 a 1</p>
-      <div class="nums"><span class="num c2">0,75</span><span class="arrow">→</span><span class="num c3" data-n data-from="0.75" data-to="1" data-dec="2" data-at="1">0,75</span></div>
+      <div class="nums"><span class="num c2">0,75</span><span class="arrow">→</span><span class="num c3" data-n data-q data-from="0.75" data-to="1" data-dec="2" data-at="1">?</span></div>
       <div class="keys"><span class="lg"><i style="background:var(--c2)"></i>C2 com repositório</span><span class="lg"><i style="background:var(--c3)"></i>C3 com <code>AGENTS.md</code></span></div>
       <div class="tests" data-s="2">
         <div class="tl">Códigos com testes</div>
@@ -630,7 +630,8 @@ function count(el,on){
   const from=+(el.dataset.from||0),to=+el.dataset.to,dec=+(el.dataset.dec||0),end=on?to:from;
   const fmt=v=>v.toFixed(dec).replace('.',',');
   cancelAnimationFrame(el.raf);
-  const start=parseFloat(el.textContent.replace(',','.'))||0;
+  if(!on&&'q' in el.dataset){el.textContent='?';return}
+  const t=parseFloat(el.textContent.replace(',','.')),start=isNaN(t)?from:t;
   if(reduce||jump||start===end){el.textContent=fmt(end);return}
   const t0=performance.now(),dur=900;
   const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=1-(1-p)**3;el.textContent=fmt(start+(end-start)*e);if(p<1)el.raf=requestAnimationFrame(tick)};
@@ -656,7 +657,7 @@ function paint(s,step){
 function clear(s){
   if(s.id=='s3'){s.prev=-1;$('.confete',s).innerHTML=''}
   $$('.in,.go',s).forEach(e=>e.classList.remove('in','go'));
-  $$('[data-n]',s).forEach(e=>{cancelAnimationFrame(e.raf);e.textContent=(+(e.dataset.from||0)).toFixed(+(e.dataset.dec||0)).replace('.',',')});
+  $$('[data-n]',s).forEach(e=>{cancelAnimationFrame(e.raf);e.textContent='q' in e.dataset?'?':(+(e.dataset.from||0)).toFixed(+(e.dataset.dec||0)).replace('.',',')});
   if(s.id=='s4')g.classList.remove('in','ruff','hum','cmp');
 }
 function go(ni,nk,instant){
